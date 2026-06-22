@@ -1,0 +1,48 @@
+{
+  "lesson": "shortest-paths",
+  "title": "Shortest Paths",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which algorithm handles graphs with negative edge weights and can detect negative cycles?",
+      "options": ["Dijkstra", "Bellman-Ford", "Floyd-Warshall", "Depth-first search"],
+      "correct": 1,
+      "explanation": "Bellman-Ford supports negative weights and detects negative cycles with one extra relaxation pass."
+    },
+    {
+      "stage": "check",
+      "question": "What data structure turns Dijkstra into an O(E log V) algorithm?",
+      "options": ["Stack", "Queue", "Binary min-heap", "Disjoint-set union"],
+      "correct": 2,
+      "explanation": "A binary min-heap (priority queue) lets Dijkstra extract the nearest unknown vertex efficiently."
+    },
+    {
+      "stage": "check",
+      "question": "Which algorithm naturally computes shortest paths between all pairs of vertices?",
+      "options": ["Dijkstra", "Bellman-Ford", "Floyd-Warshall", "Prim's algorithm"],
+      "correct": 2,
+      "explanation": "Floyd-Warshall builds an all-pairs distance matrix in O(V³) time."
+    },
+    {
+      "stage": "check",
+      "question": "Dijkstra can produce incorrect results when the graph contains what?",
+      "options": ["Cycles", "Negative edge weights", "Multiple connected components", "Self-loops"],
+      "correct": 1,
+      "explanation": "Negative edge weights break Dijkstra's greedy assumption that the closest extracted vertex is already optimal."
+    },
+    {
+      "stage": "post",
+      "question": "What is the time complexity of Dijkstra with a binary heap on a graph with V vertices and E edges?",
+      "options": ["O(V²)", "O((V + E) log V)", "O(V · E)", "O(V³)"],
+      "correct": 1,
+      "explanation": "Each vertex is extracted once and each edge triggers at most one heap update, giving O((V + E) log V), often written as O(E log V)."
+    },
+    {
+      "stage": "post",
+      "question": "Bellman-Ford performs at most how many relaxation rounds over the edge list?",
+      "options": ["V - 1", "V", "E - 1", "E"],
+      "correct": 0,
+      "explanation": "After V - 1 rounds, every shortest simple path (which has at most V - 1 edges) has been found."
+    }
+  ]
+}

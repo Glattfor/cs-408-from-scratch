@@ -1,0 +1,48 @@
+{
+  "lesson": "arrays-and-linked-lists",
+  "title": "Arrays and Linked Lists",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the time complexity of accessing an element by index in a contiguous array?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+      "correct": 0,
+      "explanation": "Contiguous arrays store elements at fixed offsets, so index access is constant time."
+    },
+    {
+      "stage": "check",
+      "question": "A dynamic array doubles its capacity when full. What is the amortized cost of a single append?",
+      "options": ["O(n)", "O(log n)", "O(1)", "O(n²)"],
+      "correct": 2,
+      "explanation": "Doubling spreads the expensive copy operations over many appends, giving O(1) amortized time."
+    },
+    {
+      "stage": "check",
+      "question": "Which structure supports O(1) insertion at the head of the list?",
+      "options": ["Dynamic array", "Singly linked list", "Neither", "Both"],
+      "correct": 1,
+      "explanation": "A singly linked list can prepend by creating a new head node in O(1) time; a dynamic array must shift all existing elements."
+    },
+    {
+      "stage": "check",
+      "question": "In a doubly linked list, what extra information does each node store compared with a singly linked list?",
+      "options": ["A hash of the data", "A pointer to the previous node", "The list size", "A pointer to the tail"],
+      "correct": 1,
+      "explanation": "A doubly linked list node stores both a next pointer and a previous pointer."
+    },
+    {
+      "stage": "post",
+      "question": "A workload performs mostly random index lookups and occasional appends. Which structure is most appropriate?",
+      "options": ["Dynamic array", "Singly linked list", "Doubly linked list", "All are equivalent"],
+      "correct": 0,
+      "explanation": "Dynamic arrays provide O(1) random access and O(1) amortized appends, matching this workload."
+    },
+    {
+      "stage": "post",
+      "question": "When deleting a node from a singly linked list, what must you know to perform the deletion in O(1)?",
+      "options": ["Only the node itself", "The predecessor node", "The tail pointer", "The list size"],
+      "correct": 1,
+      "explanation": "Because nodes only point forward, you need the predecessor to rewire its next pointer around the deleted node."
+    }
+  ]
+}

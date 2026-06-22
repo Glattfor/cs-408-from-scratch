@@ -1,0 +1,53 @@
+{
+  "lesson": "sorting-algorithms",
+  "title": "Sorting Algorithms",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which of these properties describes whether a sort keeps the original order of equal keys?",
+      "options": ["Stability", "Adaptivity", "In-place", "Comparison-based"],
+      "correct": 0,
+      "explanation": "A stable sort preserves the relative order of records with equal keys; unstable sorts may rearrange them."
+    },
+    {
+      "stage": "check",
+      "question": "What is the worst-case time complexity of quick sort?",
+      "options": ["O(n log n)", "O(n²)", "O(n)", "O(log n)"],
+      "correct": 1,
+      "explanation": "Quick sort is O(n²) in the worst case, for example when a bad pivot is repeatedly chosen on already sorted input."
+    },
+    {
+      "stage": "check",
+      "question": "Which two sorts implemented in this lesson are stable?",
+      "options": [
+        "Quick sort and heap sort",
+        "Insertion sort and merge sort",
+        "Heap sort and merge sort",
+        "Insertion sort and quick sort"
+      ],
+      "correct": 1,
+      "explanation": "Insertion sort and merge sort are stable; quick sort and heap sort are unstable."
+    },
+    {
+      "stage": "check",
+      "question": "What is the auxiliary space complexity of merge sort?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+      "correct": 2,
+      "explanation": "Merge sort uses O(n) extra space to hold the merged result during recursion."
+    },
+    {
+      "stage": "post",
+      "question": "Which sort is most appropriate when memory is extremely limited and O(n log n) worst-case time is required?",
+      "options": ["Merge sort", "Quick sort", "Heap sort", "Insertion sort"],
+      "correct": 2,
+      "explanation": "Heap sort is in-place and guarantees O(n log n) worst-case time, making it the best choice when extra memory is limited."
+    },
+    {
+      "stage": "post",
+      "question": "What is the theoretical lower bound for comparison-based sorting in the worst case?",
+      "options": ["Ω(n)", "Ω(n log n)", "Ω(n²)", "Ω(log n)"],
+      "correct": 1,
+      "explanation": "Any comparison sort that relies only on pairwise comparisons needs at least Ω(n log n) comparisons in the worst case."
+    }
+  ]
+}

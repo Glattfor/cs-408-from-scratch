@@ -1,0 +1,68 @@
+{
+  "lesson": "04-binary-search-trees",
+  "title": "Binary Search Trees",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In a binary search tree, what is true about every node?",
+      "options": [
+        "Both children are larger than the node",
+        "Left child is smaller and right child is larger than the node",
+        "Both children are smaller than the node",
+        "Children may appear in any order"
+      ],
+      "correct": 1,
+      "explanation": "The BST invariant requires left subtree keys to be smaller and right subtree keys to be larger than the node's key."
+    },
+    {
+      "stage": "check",
+      "question": "What is the time complexity of searching for a key in a balanced BST with n nodes?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "correct": 1,
+      "explanation": "In a balanced BST, the height h is O(log n), and search follows a single root-to-leaf path."
+    },
+    {
+      "stage": "check",
+      "question": "Which traversal visits BST keys in ascending sorted order?",
+      "options": ["Preorder", "Postorder", "Inorder", "Level-order"],
+      "correct": 2,
+      "explanation": "Inorder traversal (left, node, right) yields keys in ascending order because of the BST invariant."
+    },
+    {
+      "stage": "check",
+      "question": "When deleting a node with two children, which node replaces it?",
+      "options": [
+        "The root of the tree",
+        "The maximum node in the left subtree",
+        "The minimum node in the right subtree",
+        "A newly created node with the same key"
+      ],
+      "correct": 2,
+      "explanation": "The inorder successor, which is the minimum node in the right subtree, preserves the BST invariant."
+    },
+    {
+      "stage": "post",
+      "question": "What happens to BST operation complexity when keys are inserted in sorted order?",
+      "options": [
+        "It becomes O(log n) on average",
+        "It degrades to O(n) because the tree becomes a chain",
+        "It remains O(log n) by self-balancing",
+        "It becomes O(1) for all operations"
+      ],
+      "correct": 1,
+      "explanation": "Sorted insertion produces a skewed chain with height n, making search, insert, and delete O(n)."
+    },
+    {
+      "stage": "post",
+      "question": "Which of the following is a valid deletion case in a BST?",
+      "options": [
+        "Leaf node, one child, two children",
+        "Only leaf nodes",
+        "Only nodes with one child",
+        "Nodes with three children"
+      ],
+      "correct": 0,
+      "explanation": "BST deletion handles three cases: leaf node, node with one child, and node with two children."
+    }
+  ]
+}

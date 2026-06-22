@@ -1,0 +1,48 @@
+{
+  "lesson": "03-binary-trees",
+  "title": "Binary Trees",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the maximum number of children a binary tree node can have?",
+      "options": ["1", "2", "3", "Unlimited"],
+      "correct": 1,
+      "explanation": "By definition, each node in a binary tree has at most two children, usually called left and right."
+    },
+    {
+      "stage": "check",
+      "question": "For a binary tree, which traversal visits nodes in left-root-right order?",
+      "options": ["Preorder", "Inorder", "Postorder", "Level-order"],
+      "correct": 1,
+      "explanation": "Inorder traversal visits the left subtree, then the root, then the right subtree."
+    },
+    {
+      "stage": "check",
+      "question": "Which traversal naturally uses a queue instead of a stack?",
+      "options": ["Preorder", "Inorder", "Postorder", "Level-order"],
+      "correct": 3,
+      "explanation": "Level-order (breadth-first) traversal processes nodes by depth, so it uses a queue to hold the frontier."
+    },
+    {
+      "stage": "check",
+      "question": "In the worst case, what is the auxiliary space complexity of a recursive tree traversal?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n^2)"],
+      "correct": 2,
+      "explanation": "The recursion stack can grow to the height of the tree, which is O(n) for a completely skewed tree."
+    },
+    {
+      "stage": "post",
+      "question": "What is the time complexity of any standard binary tree traversal?",
+      "options": ["O(n)", "O(n log n)", "O(n^2)", "O(h)"],
+      "correct": 0,
+      "explanation": "Every standard traversal visits each of the n nodes exactly once, giving O(n) time."
+    },
+    {
+      "stage": "post",
+      "question": "Preorder traversal follows which order?",
+      "options": ["Left-root-right", "Left-right-root", "Root-left-right", "Root-right-left"],
+      "correct": 2,
+      "explanation": "Preorder visits the root first, then the left subtree, then the right subtree."
+    }
+  ]
+}

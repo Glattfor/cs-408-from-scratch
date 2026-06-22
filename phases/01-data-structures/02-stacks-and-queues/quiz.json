@@ -1,0 +1,78 @@
+{
+  "lesson": "stacks-and-queues",
+  "title": "Stacks and Queues",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which principle describes a stack?",
+      "options": [
+        "First-In-First-Out",
+        "Last-In-First-Out",
+        "First-In-Last-Out",
+        "Random access"
+      ],
+      "correct": 1,
+      "explanation": "A stack is a Last-In-First-Out (LIFO) structure: the most recently pushed item is the first one popped."
+    },
+    {
+      "stage": "check",
+      "question": "What is the time complexity of push and pop for a stack implemented with a linked list?",
+      "options": [
+        "O(n)",
+        "O(1)",
+        "O(log n)",
+        "O(n^2)"
+      ],
+      "correct": 1,
+      "explanation": "When insertions and deletions happen at the head of a linked list, both push and pop are O(1)."
+    },
+    {
+      "stage": "check",
+      "question": "Why is a circular queue more space-efficient than a plain array-based queue with a shifting front?",
+      "options": [
+        "It uses recursion",
+        "It wraps the rear pointer around to reuse freed slots",
+        "It stores elements in sorted order",
+        "It always keeps one empty slot"
+      ],
+      "correct": 1,
+      "explanation": "A circular queue uses modular arithmetic so the rear pointer can reuse slots vacated by dequeue operations."
+    },
+    {
+      "stage": "check",
+      "question": "Which operation is NOT typically O(1) in a standard queue?",
+      "options": [
+        "enqueue",
+        "dequeue",
+        "peek front",
+        "access by index"
+      ],
+      "correct": 3,
+      "explanation": "Queues are sequential-access structures; accessing an arbitrary index requires traversal, so it is O(n)."
+    },
+    {
+      "stage": "post",
+      "question": "A deque supports efficient insertion and deletion at how many ends?",
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "Any position"
+      ],
+      "correct": 1,
+      "explanation": "A deque (double-ended queue) supports O(1) insertion and deletion at both the front and the rear."
+    },
+    {
+      "stage": "post",
+      "question": "Which real-world matching best fits a stack?",
+      "options": [
+        "Print job scheduling",
+        "Undo/redo history",
+        "Customer service line",
+        "Breadth-first search frontier"
+      ],
+      "correct": 1,
+      "explanation": "Undo/redo history is naturally LIFO: the most recent action is the first one you undo."
+    }
+  ]
+}

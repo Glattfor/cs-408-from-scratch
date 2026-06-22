@@ -1,0 +1,68 @@
+{
+  "lesson": "searching-and-hashing",
+  "title": "Searching and Hashing",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the worst-case time complexity of linear search in an array of n elements?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+      "correct": 2,
+      "explanation": "Linear search may inspect every element, so its worst-case running time is O(n)."
+    },
+    {
+      "stage": "check",
+      "question": "What precondition must hold for binary search to work correctly?",
+      "options": [
+        "The data must be stored in a linked list",
+        "The data must be sorted by the search key",
+        "The data must contain no duplicate keys",
+        "The data must fit entirely in CPU cache"
+      ],
+      "correct": 1,
+      "explanation": "Binary search relies on the ordering property to discard half of the remaining range each step."
+    },
+    {
+      "stage": "check",
+      "question": "In separate chaining, what happens when two keys hash to the same bucket index?",
+      "options": [
+        "The second key overwrites the first",
+        "The table immediately doubles in size",
+        "The colliding entries are stored in a list at that bucket",
+        "The hash function is recomputed"
+      ],
+      "correct": 2,
+      "explanation": "Separate chaining keeps a collection (commonly a linked list or Python list) of all entries that map to the same bucket."
+    },
+    {
+      "stage": "check",
+      "question": "Why does open addressing need a special tombstone marker for deleted slots?",
+      "options": [
+        "To reclaim memory immediately",
+        "To keep the load factor below zero",
+        "To avoid breaking the probe sequence of other keys",
+        "To mark slots that have never been used"
+      ],
+      "correct": 2,
+      "explanation": "A tombstone tells lookups to keep probing past the deleted slot, so keys inserted after a deleted key can still be found."
+    },
+    {
+      "stage": "post",
+      "question": "What is the worst-case lookup time for a hash table using a poor hash function that puts every key in the same bucket?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+      "correct": 2,
+      "explanation": "When every key collides, the hash table degenerates into a linear scan, giving O(n) lookup."
+    },
+    {
+      "stage": "post",
+      "question": "Which collision-resolution strategy typically uses extra memory outside the main array for colliding entries?",
+      "options": [
+        "Open addressing with linear probing",
+        "Double hashing",
+        "Separate chaining",
+        "Quadratic probing"
+      ],
+      "correct": 2,
+      "explanation": "Separate chaining stores colliding entries in auxiliary lists or linked nodes, while open addressing keeps all entries inside the main array."
+    }
+  ]
+}

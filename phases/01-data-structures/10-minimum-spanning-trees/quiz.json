@@ -1,0 +1,63 @@
+{
+  "lesson": "minimum-spanning-trees",
+  "title": "Minimum Spanning Trees",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How many edges does a spanning tree of a connected graph with n vertices contain?",
+      "options": ["n", "n - 1", "n + 1", "2n"],
+      "correct": 1,
+      "explanation": "A spanning tree on n vertices is connected and acyclic, so it must contain exactly n - 1 edges."
+    },
+    {
+      "stage": "check",
+      "question": "Which data structure is essential for the efficient cycle check in Kruskal's algorithm?",
+      "options": ["Binary search tree", "Union-find (disjoint set)", "Hash table", "Stack"],
+      "correct": 1,
+      "explanation": "Union-find tracks connected components so Kruskal can reject any edge whose endpoints are already connected."
+    },
+    {
+      "stage": "check",
+      "question": "What is the time complexity of Kruskal's algorithm when using union-find with path compression and union by rank?",
+      "options": ["O(V²)", "O(E log E)", "O(E log V)", "O(E + V)"],
+      "correct": 1,
+      "explanation": "Sorting the edges dominates: O(E log E). The union-find operations add only O(E α(V)), effectively linear."
+    },
+    {
+      "stage": "check",
+      "question": "Prim's algorithm grows the MST by repeatedly selecting which kind of edge?",
+      "options": [
+        "The cheapest edge anywhere in the graph",
+        "The cheapest edge crossing the boundary of the current tree",
+        "The cheapest edge connected to the highest-degree vertex",
+        "The edge with the largest weight that avoids cycles"
+      ],
+      "correct": 1,
+      "explanation": "Prim expands a single tree by choosing the minimum-weight edge that connects the tree to a vertex outside it."
+    },
+    {
+      "stage": "post",
+      "question": "If the same constant is added to every edge weight, what happens to the MST?",
+      "options": [
+        "The MST changes because heavier edges are penalized more",
+        "The MST stays the same because every spanning tree gains the same total",
+        "The MST becomes a maximum spanning tree",
+        "The MST is undefined until the constant is known"
+      ],
+      "correct": 1,
+      "explanation": "Every spanning tree has n - 1 edges, so adding a constant to all edges adds (n - 1) * c to every tree equally; the cheapest tree is unchanged."
+    },
+    {
+      "stage": "post",
+      "question": "Which statement about MST uniqueness is correct?",
+      "options": [
+        "An MST is always unique",
+        "An MST is never unique",
+        "An MST is unique if and only if all edge weights are distinct",
+        "An MST is unique only in complete graphs"
+      ],
+      "correct": 2,
+      "explanation": "Distinct edge weights guarantee a unique MST. With duplicate weights, multiple spanning trees may share the same minimum total."
+    }
+  ]
+}

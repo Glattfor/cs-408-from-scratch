@@ -1,0 +1,58 @@
+{
+  "lesson": "graph-traversal",
+  "title": "Graph Traversal",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which data structure is most naturally associated with breadth-first search?",
+      "options": ["Stack", "Queue", "Heap", "Hash table"],
+      "correct": 1,
+      "explanation": "BFS explores all neighbors at the current depth before moving deeper, which is naturally implemented with a queue."
+    },
+    {
+      "stage": "check",
+      "question": "What is the time complexity of DFS on an undirected graph represented as an adjacency list with V vertices and E edges?",
+      "options": ["O(V)", "O(E)", "O(V + E)", "O(V * E)"],
+      "correct": 2,
+      "explanation": "Each vertex is visited once and each edge is examined once, giving O(V + E) total time."
+    },
+    {
+      "stage": "check",
+      "question": "How do you detect a cycle in an undirected graph during DFS?",
+      "options": [
+        "Stop when a vertex has no neighbors",
+        "Track visited vertices and report a cycle when revisiting any visited vertex",
+        "Track visited vertices and report a cycle when revisiting a vertex that is not the parent",
+        "Count edges; a cycle exists when E > V"
+      ],
+      "correct": 2,
+      "explanation": "In an undirected graph, revisiting the parent is expected; a cycle exists only when a different already-visited neighbor is reached."
+    },
+    {
+      "stage": "check",
+      "question": "How many connected components does a graph with three isolated vertices have?",
+      "options": ["0", "1", "2", "3"],
+      "correct": 3,
+      "explanation": "Each isolated vertex is its own connected component, so three isolated vertices yield three components."
+    },
+    {
+      "stage": "post",
+      "question": "Which traversal is generally preferred for finding the shortest path in an unweighted graph?",
+      "options": ["DFS recursive", "DFS iterative", "BFS", "Connected components scan"],
+      "correct": 2,
+      "explanation": "BFS visits vertices in increasing order of distance from the start, so the first time a target is reached gives the shortest unweighted path."
+    },
+    {
+      "stage": "post",
+      "question": "What is a key practical risk of recursive DFS on a very deep graph?",
+      "options": [
+        "It always produces a wrong traversal order",
+        "It uses more memory than BFS",
+        "It may hit the maximum recursion depth and raise RecursionError",
+        "It cannot detect cycles"
+      ],
+      "correct": 2,
+      "explanation": "Recursive DFS relies on the call stack; deeply nested calls can exceed Python's recursion limit, whereas iterative DFS or BFS avoids this."
+    }
+  ]
+}

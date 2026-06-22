@@ -1,0 +1,68 @@
+{
+  "lesson": "balanced-trees",
+  "title": "Balanced Trees",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the worst-case search time in an ordinary BST after inserting keys in sorted order?",
+      "options": ["O(log n)", "O(n)", "O(n log n)", "O(1)"],
+      "correct": 1,
+      "explanation": "A sorted insertion degenerates the BST into a linked list, so search becomes O(n)."
+    },
+    {
+      "stage": "check",
+      "question": "In this lesson's implementation, how is the balance factor defined?",
+      "options": [
+        "height(left) - height(right)",
+        "height(right) - height(left)",
+        "size(left) - size(right)",
+        "height(left) + height(right)"
+      ],
+      "correct": 1,
+      "explanation": "The code defines balance factor as height(right) - height(left), so +2 means right-heavy."
+    },
+    {
+      "stage": "check",
+      "question": "Which rotation(s) fix a left-right (LR) imbalance?",
+      "options": [
+        "Single right rotation",
+        "Single left rotation",
+        "Left rotation on the left child, then right rotation on the root",
+        "Right rotation on the right child, then left rotation on the root"
+      ],
+      "correct": 2,
+      "explanation": "LR means the left subtree is left-heavy overall but the left child is right-heavy, so rotate the child left, then the root right."
+    },
+    {
+      "stage": "check",
+      "question": "What is the maximum allowed absolute balance factor for any AVL node?",
+      "options": ["0", "1", "2", "log n"],
+      "correct": 1,
+      "explanation": "AVL trees require the balance factor to be -1, 0, or 1 at every node."
+    },
+    {
+      "stage": "post",
+      "question": "After inserting a single new key into an AVL tree with n nodes, how many nodes may need rebalancing?",
+      "options": [
+        "Only the newly inserted node",
+        "Every node on the path from the insertion point to the root",
+        "Exactly half the nodes",
+        "All n nodes"
+      ],
+      "correct": 1,
+      "explanation": "The rebalance routine is applied to every ancestor on the path back to the root, but only one rotation (possibly double) is needed."
+    },
+    {
+      "stage": "post",
+      "question": "Which statement best compares AVL trees with red-black trees?",
+      "options": [
+        "AVL trees allow larger height and are faster to update.",
+        "Red-black trees are stricter and guarantee shorter heights.",
+        "AVL trees have stricter balance, so lookups are faster but updates may rotate more.",
+        "Both always have exactly the same height bound."
+      ],
+      "correct": 2,
+      "explanation": "AVL trees enforce a tighter height bound, giving faster lookups, while red-black trees trade a looser bound for fewer rotations on updates."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "lesson": "graph-representations",
+  "title": "Graph Representations",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which representation uses a V × V table to store edges?",
+      "options": ["Adjacency list", "Edge list", "Adjacency matrix", "Incidence matrix"],
+      "correct": 2,
+      "explanation": "An adjacency matrix stores a weight or boolean at matrix[i][j] for the edge from vertex i to vertex j."
+    },
+    {
+      "stage": "check",
+      "question": "What is the time complexity to check whether edge (u, v) exists in an adjacency matrix?",
+      "options": ["O(V)", "O(E)", "O(1)", "O(degree(u))"],
+      "correct": 2,
+      "explanation": "The matrix lookup matrix[u][v] is a single random access, so it takes O(1) time."
+    },
+    {
+      "stage": "check",
+      "question": "For a sparse graph, which representation typically uses the least space?",
+      "options": ["Adjacency matrix", "Adjacency list", "Edge list", "Incidence matrix"],
+      "correct": 1,
+      "explanation": "An adjacency list uses O(V + E) space, which is much better than the O(V²) matrix when E ≪ V²."
+    },
+    {
+      "stage": "check",
+      "question": "In an undirected graph stored as an adjacency list, what happens when you add one edge (u, v)?",
+      "options": [
+        "Only u records v as a neighbor",
+        "Only v records u as a neighbor",
+        "Both u and v record each other as neighbors",
+        "A separate reverse-edge list is created"
+      ],
+      "correct": 2,
+      "explanation": "Undirected edges are two-way, so the implementation inserts (v, w) into u's list and (u, w) into v's list."
+    },
+    {
+      "stage": "post",
+      "question": "Which representation is most convenient for Kruskal's minimum-spanning-tree algorithm?",
+      "options": ["Adjacency matrix", "Adjacency list", "Edge list", "Binary heap"],
+      "correct": 2,
+      "explanation": "Kruskal's algorithm sorts all edges by weight first, so an edge list is the natural input format."
+    },
+    {
+      "stage": "post",
+      "question": "When converting from an adjacency matrix to an adjacency list, what is the worst-case time complexity?",
+      "options": ["O(V)", "O(V + E)", "O(V²)", "O(E log V)"],
+      "correct": 2,
+      "explanation": "Every cell of the V × V matrix must be inspected to find existing edges, giving O(V²) time."
+    }
+  ]
+}

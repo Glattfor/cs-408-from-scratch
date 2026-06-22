@@ -1,0 +1,68 @@
+{
+  "lesson": "welcome-to-408",
+  "title": "Welcome to CS 408",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How many core subjects does CS 408 cover?",
+      "options": ["2", "3", "4", "5"],
+      "correct": 2,
+      "explanation": "CS 408 covers Data Structures, Computer Organization, Operating Systems, and Computer Networks — four subjects."
+    },
+    {
+      "stage": "check",
+      "question": "Which phase is recommended as the starting point?",
+      "options": ["Computer Organization", "Data Structures", "Operating Systems", "Computer Networks"],
+      "correct": 1,
+      "explanation": "Data Structures is the recommended starting point because it builds algorithmic thinking used everywhere else."
+    },
+    {
+      "stage": "check",
+      "question": "What is the lesson shape used throughout the curriculum?",
+      "options": [
+        "Read → Memorize → Exam",
+        "Problem → Concept → Build → Use → Ship",
+        "Watch → Copy → Submit",
+        "Theory → Proof → Publication"
+      ],
+      "correct": 1,
+      "explanation": "Every lesson follows Problem → Concept → Build It → Use It → Ship It."
+    },
+    {
+      "stage": "check",
+      "question": "Where are external video and course links recorded?",
+      "options": [
+        "README.md",
+        "external/index.md",
+        "ROADMAP.md",
+        "glossary/terms.md"
+      ],
+      "correct": 1,
+      "explanation": "All official external resource links are in external/index.md."
+    },
+    {
+      "stage": "post",
+      "question": "What should you run to verify a lesson's code?",
+      "options": [
+        "python3 -m unittest discover tests -v",
+        "python3 grade.py",
+        "pytest --all",
+        "make exam"
+      ],
+      "correct": 0,
+      "explanation": "Each lesson uses the standard-library unittest runner: python3 -m unittest discover tests -v."
+    },
+    {
+      "stage": "post",
+      "question": "Which of these is NOT a subject in CS 408?",
+      "options": [
+        "Computer Organization",
+        "Operating Systems",
+        "Machine Learning",
+        "Computer Networks"
+      ],
+      "correct": 2,
+      "explanation": "Machine Learning is not part of the standard CS 408 syllabus."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "lesson": "heaps",
+  "title": "Heaps",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the defining property of a min-heap?",
+      "options": [
+        "Every node is smaller than all descendants",
+        "Every parent is smaller than or equal to its children",
+        "The tree is a binary search tree",
+        "The left child is always smaller than the right child"
+      ],
+      "correct": 1,
+      "explanation": "A min-heap only requires the local heap property: each parent is ≤ its children. The global order is not guaranteed."
+    },
+    {
+      "stage": "check",
+      "question": "What is the time complexity of building a heap from n unsorted elements using bottom-up heapify?",
+      "options": [
+        "O(n log n)",
+        "O(n)",
+        "O(log n)",
+        "O(n²)"
+      ],
+      "correct": 1,
+      "explanation": "Bottom-up heapify processes each height level once. The sum of work over all heights converges to O(n)."
+    },
+    {
+      "stage": "check",
+      "question": "In the array representation of a binary heap, what is the index of the left child of node i?",
+      "options": [
+        "i / 2",
+        "2 * i",
+        "2 * i + 1",
+        "2 * i + 2"
+      ],
+      "correct": 2,
+      "explanation": "For a 0-based array, left child = 2*i + 1, right child = 2*i + 2, and parent = (i - 1) // 2."
+    },
+    {
+      "stage": "check",
+      "question": "Which statement about heap sort is true?",
+      "options": [
+        "It is stable and uses O(n) extra space",
+        "It is not stable and runs in O(n log n) worst-case time",
+        "It is the fastest sorting algorithm on already-sorted input",
+        "It requires the input to be a binary search tree"
+      ],
+      "correct": 1,
+      "explanation": "Heap sort always runs in O(n log n) and is in-place, but it is not stable: equal keys may be reordered."
+    },
+    {
+      "stage": "post",
+      "question": "Why is a binary heap a good choice for a priority queue?",
+      "options": [
+        "Insert and extract both run in O(1)",
+        "Insert runs in O(log n) and extract-min runs in O(log n)",
+        "It keeps all elements fully sorted",
+        "It only works with integer priorities"
+      ],
+      "correct": 1,
+      "explanation": "A binary heap provides O(log n) insert and O(log n) extract-min/max, which is ideal for interleaved priority-queue operations."
+    },
+    {
+      "stage": "post",
+      "question": "After inserting a new key into a min-heap, which operation restores the heap property?",
+      "options": [
+        "heapify-up (sift-up)",
+        "heapify-down (sift-down)",
+        "in-order traversal",
+        "level-order deletion"
+      ],
+      "correct": 0,
+      "explanation": "Insertion appends the key at the next free leaf position, then heapify-up moves it toward the root until the heap property is restored."
+    }
+  ]
+}
