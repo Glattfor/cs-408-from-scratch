@@ -1,0 +1,48 @@
+{
+  "lesson": "file-systems",
+  "title": "File Systems",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In most file systems, what structure maps a human-readable file name to the file's metadata and block pointers?",
+      "options": ["Directory entry", "File Allocation Table", "Free-space bitmap", "Disk controller"],
+      "correct": 0,
+      "explanation": "The directory entry stores the name-to-FCB or name-to-inode mapping; the FCB/inode holds metadata and block pointers."
+    },
+    {
+      "stage": "check",
+      "question": "A FAT file system stores the next-block pointer for every data block in which structure?",
+      "options": ["Each directory entry", "The File Allocation Table", "Each inode", "The superblock only"],
+      "correct": 1,
+      "explanation": "The FAT is a central table where each entry is either the next block number, EOF, or a free/bad marker."
+    },
+    {
+      "stage": "check",
+      "question": "What is the main disadvantage of a pure linked-list allocation strategy for disk blocks?",
+      "options": ["It causes external fragmentation", "Random access requires chasing pointers from the start", "It needs a large bitmap", "It cannot support file deletion"],
+      "correct": 1,
+      "explanation": "Linked allocation avoids external fragmentation but makes random access slow because you must traverse the chain."
+    },
+    {
+      "stage": "check",
+      "question": "An inode has 8 direct pointers and one single-indirect pointer. If disk blocks are 1 KB and pointers are 4 bytes, what is the maximum file size?",
+      "options": ["8 KB", "(8 + 256) KB", "(8 + 1024) KB", "(8 + 4096) KB"],
+      "correct": 1,
+      "explanation": "8 direct blocks give 8 KB. The indirect block holds 1 KB / 4 B = 256 pointers, giving another 256 KB, for 264 KB total."
+    },
+    {
+      "stage": "post",
+      "question": "A disk has 1 MB of storage and uses 512-byte blocks. How many bytes are needed for a free-space bitmap?",
+      "options": ["256 bytes", "512 bytes", "1024 bytes", "2048 bytes"],
+      "correct": 0,
+      "explanation": "1 MB / 512 B = 2048 blocks. A bitmap needs 2048 bits = 2048 / 8 = 256 bytes."
+    },
+    {
+      "stage": "post",
+      "question": "Which allocation strategy suffers from external fragmentation when files grow or shrink?",
+      "options": ["Contiguous allocation", "Linked allocation", "FAT", "Indexed allocation with inodes"],
+      "correct": 0,
+      "explanation": "Contiguous allocation keeps each file in one continuous region, leaving unusable gaps between files as they change size."
+    }
+  ]
+}

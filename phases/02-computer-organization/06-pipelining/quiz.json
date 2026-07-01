@@ -1,0 +1,48 @@
+{
+  "lesson": "pipelining",
+  "title": "Pipelining",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In a classic 5-stage RISC pipeline, how many instructions can be in flight at the same time when the pipeline is full?",
+      "options": ["1", "3", "5", "10"],
+      "correct": 2,
+      "explanation": "The five stages (IF, ID, EX, MEM, WB) can each hold one instruction, so five instructions are in flight simultaneously."
+    },
+    {
+      "stage": "check",
+      "question": "Which hazard occurs when an instruction needs a register value that a previous instruction has not yet written?",
+      "options": ["Structural hazard", "Control hazard", "Data hazard", "Resource hazard"],
+      "correct": 2,
+      "explanation": "A Read-After-Write (RAW) data hazard happens when an instruction reads a register before an earlier instruction writes it."
+    },
+    {
+      "stage": "check",
+      "question": "Forwarding can supply an ALU result directly from the EX/MEM pipeline register to the EX stage of a later instruction. When can it NOT avoid a stall?",
+      "options": ["When the producer is ADD and the consumer is SUB", "When the producer is LW and the consumer immediately needs the loaded value", "When the producer is SUB and the consumer is ADD", "When the producer writes R0"],
+      "correct": 1,
+      "explanation": "LW data is only available at the end of the MEM stage, so the very next instruction cannot use it in EX; this load-use hazard still requires a stall."
+    },
+    {
+      "stage": "check",
+      "question": "A BEQ resolves in the EX stage and is taken. How many speculatively fetched instructions are typically flushed in a simple 5-stage pipeline?",
+      "options": ["0", "1", "2", "5"],
+      "correct": 2,
+      "explanation": "By the time BEQ resolves in EX, the next two sequential instructions are already in IF/ID and being fetched, so both are flushed."
+    },
+    {
+      "stage": "post",
+      "question": "For a pipelined CPU with stalls and flushes, which formula gives the correct CPI?",
+      "options": ["CPI = 1", "CPI = cycles / number of instructions", "CPI = stages / instructions", "CPI = flushes - stalls"],
+      "correct": 1,
+      "explanation": "CPI is total clock cycles divided by the number of completed instructions; hazards raise it above the ideal value of 1."
+    },
+    {
+      "stage": "post",
+      "question": "Which technique is most appropriate for resolving a structural hazard caused by a single shared memory port for both instruction fetch and data access?",
+      "options": ["Add separate instruction and data caches", "Insert a load-use stall", "Flush after a branch", "Use forwarding from MEM/WB"],
+      "correct": 0,
+      "explanation": "Structural hazards are solved by adding hardware resources, such as separate caches, so IF and MEM no longer contend for the same port."
+    }
+  ]
+}

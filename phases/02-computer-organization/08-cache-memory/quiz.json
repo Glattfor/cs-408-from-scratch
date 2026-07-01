@@ -1,0 +1,78 @@
+{
+  "lesson": "cache-memory",
+  "title": "Cache Memory",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which type of locality describes reusing the same memory address soon after it was first accessed?",
+      "options": [
+        "Temporal locality",
+        "Spatial locality",
+        "Sequential locality",
+        "Conflict locality"
+      ],
+      "correct": 0,
+      "explanation": "Temporal locality means recently accessed items are likely to be accessed again soon."
+    },
+    {
+      "stage": "check",
+      "question": "A cache has 16-byte blocks. How many bits are needed for the block offset?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "16"
+      ],
+      "correct": 2,
+      "explanation": "16 bytes per block means log2(16) = 4 offset bits."
+    },
+    {
+      "stage": "check",
+      "question": "In a direct-mapped cache, what happens when two frequently used blocks map to the same line?",
+      "options": [
+        "They share the line",
+        "Conflict misses occur",
+        "The cache becomes fully associative",
+        "Both blocks are stored in the tag field"
+      ],
+      "correct": 1,
+      "explanation": "Direct mapping gives each block exactly one line, so aliases repeatedly evict each other, causing conflict misses."
+    },
+    {
+      "stage": "check",
+      "question": "A write-back cache writes to main memory when which of the following occurs?",
+      "options": [
+        "On every store instruction",
+        "Only when a dirty block is replaced",
+        "Only on a cache hit",
+        "Never"
+      ],
+      "correct": 1,
+      "explanation": "Write-back delays memory updates until the modified block is evicted, reducing memory traffic."
+    },
+    {
+      "stage": "post",
+      "question": "If hit time is 2 cycles, miss rate is 5%, and miss penalty is 50 cycles, what is AMAT?",
+      "options": [
+        "2.5 cycles",
+        "4.5 cycles",
+        "7.0 cycles",
+        "52 cycles"
+      ],
+      "correct": 1,
+      "explanation": "AMAT = hit_time + miss_rate × miss_penalty = 2 + 0.05 × 50 = 4.5 cycles."
+    },
+    {
+      "stage": "post",
+      "question": "A 128-byte cache with 16-byte blocks is 2-way set associative. How many sets does it have?",
+      "options": [
+        "2",
+        "4",
+        "8",
+        "16"
+      ],
+      "correct": 1,
+      "explanation": "There are 128 / 16 = 8 blocks. With 2 ways per set, there are 8 / 2 = 4 sets."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "lesson": "number-systems-and-representation",
+  "title": "Number Systems and Representation",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How many bits does one hexadecimal digit represent?",
+      "options": ["1", "4", "8", "16"],
+      "correct": 1,
+      "explanation": "Each hex digit spans four binary digits (one nibble), so 0xF is 1111."
+    },
+    {
+      "stage": "check",
+      "question": "What is the 8-bit two's complement representation of -5?",
+      "options": ["10000101", "11111010", "11111011", "10000110"],
+      "correct": 2,
+      "explanation": "Invert 00000101 to get 11111010, then add one to obtain 11111011."
+    },
+    {
+      "stage": "check",
+      "question": "In IEEE-754 single precision, what is the exponent bias?",
+      "options": ["63", "127", "128", "1023"],
+      "correct": 1,
+      "explanation": "Single precision stores the true exponent plus a bias of 127 in the 8-bit exponent field."
+    },
+    {
+      "stage": "check",
+      "question": "On a little-endian machine, how is the 32-bit value 0x12345678 laid out in memory starting at address 0x100?",
+      "options": [
+        "0x100:12 0x101:34 0x102:56 0x103:78",
+        "0x100:78 0x101:56 0x102:34 0x103:12",
+        "0x100:34 0x101:12 0x102:78 0x103:56",
+        "0x100:56 0x101:78 0x102:12 0x103:34"
+      ],
+      "correct": 1,
+      "explanation": "Little-endian places the least significant byte at the lowest address."
+    },
+    {
+      "stage": "post",
+      "question": "When sign-extending an 8-bit two's complement value to 16 bits, what fills the new high bits?",
+      "options": [
+        "Always zeros",
+        "Always ones",
+        "Copies of the original sign bit",
+        "Copies of the original least significant bit"
+      ],
+      "correct": 2,
+      "explanation": "Sign extension copies the original sign bit into the new high bits to preserve the numeric value."
+    },
+    {
+      "stage": "post",
+      "question": "Which bit pattern represents negative zero in IEEE-754 single precision?",
+      "options": [
+        "0 00000000 00000000000000000000000",
+        "1 00000000 00000000000000000000000",
+        "0 11111111 00000000000000000000000",
+        "1 11111111 00000000000000000000000"
+      ],
+      "correct": 1,
+      "explanation": "Negative zero has sign bit 1 with exponent and fraction fields all zero."
+    }
+  ]
+}

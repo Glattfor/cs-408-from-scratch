@@ -1,0 +1,48 @@
+{
+  "lesson": "cpu-scheduling",
+  "title": "CPU Scheduling",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which metric measures the total time from a process's arrival until it completes?",
+      "options": ["Response time", "Turnaround time", "Waiting time", "Burst time"],
+      "correct": 1,
+      "explanation": "Turnaround time is completion time minus arrival time."
+    },
+    {
+      "stage": "check",
+      "question": "In non-preemptive SJF, what is the main risk when many short jobs keep arriving?",
+      "options": ["Convoy effect", "Starvation of long jobs", "Infinite loop", "Priority inversion"],
+      "correct": 1,
+      "explanation": "Long jobs may wait indefinitely if shorter jobs keep arriving first."
+    },
+    {
+      "stage": "check",
+      "question": "What happens in Round Robin when a process's burst time is larger than the time quantum?",
+      "options": ["It is terminated", "It is moved to the tail of the ready queue", "It keeps running", "It is promoted to a higher-priority queue"],
+      "correct": 1,
+      "explanation": "RR preempts the process when the quantum expires and appends it to the ready queue."
+    },
+    {
+      "stage": "check",
+      "question": "Which algorithm preempts the running process whenever a newly arrived process has a shorter remaining burst time?",
+      "options": ["FCFS", "SJF", "SRTF", "Priority scheduling"],
+      "correct": 2,
+      "explanation": "Shortest-Remaining-Time-First is the preemptive version of SJF."
+    },
+    {
+      "stage": "post",
+      "question": "If the time quantum in Round Robin is set extremely large, the scheduler behaves most like which algorithm?",
+      "options": ["FCFS", "SJF", "SRTF", "Multilevel queue"],
+      "correct": 0,
+      "explanation": "A very large quantum means each job runs to completion before the next is dispatched, matching FCFS."
+    },
+    {
+      "stage": "post",
+      "question": "In a plain multilevel queue scheduler, can a process move from a lower-priority queue to a higher-priority queue?",
+      "options": ["Yes, always", "Yes, but only after aging", "No, queues are fixed", "Only in Round Robin queues"],
+      "correct": 2,
+      "explanation": "A basic multilevel queue keeps jobs in their assigned queue; movement requires a multilevel-feedback queue."
+    }
+  ]
+}

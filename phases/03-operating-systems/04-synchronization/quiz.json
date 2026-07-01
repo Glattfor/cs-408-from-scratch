@@ -1,0 +1,78 @@
+{
+  "lesson": "synchronization",
+  "title": "Synchronization",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Two threads execute load–increment–store on a shared counter. Without synchronization, what can happen?",
+      "options": [
+        "Both increments always complete correctly",
+        "One increment can be lost",
+        "The program always deadlocks",
+        "The counter always ends at zero"
+      ],
+      "correct": 1,
+      "explanation": "If both threads load the same value before either stores, both store the same incremented value and one update is lost."
+    },
+    {
+      "stage": "check",
+      "question": "Which property guarantees that only one thread at a time executes its critical section?",
+      "options": [
+        "Progress",
+        "Bounded waiting",
+        "Mutual exclusion",
+        "Starvation freedom"
+      ],
+      "correct": 2,
+      "explanation": "Mutual exclusion is the property that no two threads are simultaneously inside critical sections for the same shared resource."
+    },
+    {
+      "stage": "check",
+      "question": "In the producer-consumer problem, what is the correct order of operations inside a producer?",
+      "options": [
+        "acquire(mutex), wait(empty), produce, signal(full), release(mutex)",
+        "wait(empty), acquire(mutex), produce, release(mutex), signal(full)",
+        "signal(full), wait(empty), acquire(mutex), produce, release(mutex)",
+        "wait(empty), produce, acquire(mutex), release(mutex), signal(full)"
+      ],
+      "correct": 1,
+      "explanation": "Wait on the counting semaphore first, then protect the buffer with the mutex, and finally signal the other semaphore after releasing the mutex."
+    },
+    {
+      "stage": "check",
+      "question": "A reader-writer lock is writer-preferring. A reader is active and a writer is waiting. What happens to a new reader that requests access?",
+      "options": [
+        "It joins the active readers immediately",
+        "It blocks until all waiting writers have finished",
+        "It deadlocks with the writer",
+        "It acquires the lock exclusively"
+      ],
+      "correct": 1,
+      "explanation": "Writer-preferring locks block new readers behind waiting writers to prevent writer starvation."
+    },
+    {
+      "stage": "post",
+      "question": "A counting semaphore is initialized to 1 and used like a mutex. What distinguishes it from a proper mutex?",
+      "options": [
+        "A semaphore cannot be used for mutual exclusion",
+        "A mutex records ownership and should be released by the same thread",
+        "A semaphore is always slower than a mutex",
+        "A mutex supports multiple holders"
+      ],
+      "correct": 1,
+      "explanation": "A mutex tracks its owner; releasing it from a different thread is usually illegal. A binary semaphore has no owner concept."
+    },
+    {
+      "stage": "post",
+      "question": "A producer first acquires the mutex and then waits on the empty semaphore when the buffer is full. What is the likely result?",
+      "options": [
+        "The producer waits safely until a slot frees",
+        "A deadlock can occur because the producer holds the mutex while blocked",
+        "The consumer can still enter and remove an item",
+        "The program crashes immediately"
+      ],
+      "correct": 1,
+      "explanation": "If the producer holds the mutex while waiting for empty space, the consumer cannot enter to free space, causing deadlock."
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "lesson": "boolean-algebra-and-logic-gates",
+  "title": "Boolean Algebra and Logic Gates",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the output of an AND gate when both inputs are 1?",
+      "options": ["0", "1", "Depends on the circuit", "Undefined"],
+      "correct": 1,
+      "explanation": "AND outputs 1 only when every input is 1."
+    },
+    {
+      "stage": "check",
+      "question": "Which law states ¬(A + B) = ¬A · ¬B?",
+      "options": ["Associative law", "Distributive law", "De Morgan's law", "Absorption law"],
+      "correct": 2,
+      "explanation": "De Morgan's laws swap AND/OR and invert each term plus the whole expression."
+    },
+    {
+      "stage": "check",
+      "question": "What is the output of XOR(1, 1)?",
+      "options": ["0", "1", "2", "Undefined"],
+      "correct": 0,
+      "explanation": "XOR outputs 1 only when its two inputs differ, so identical inputs give 0."
+    },
+    {
+      "stage": "check",
+      "question": "Which of the following gates is a universal gate?",
+      "options": ["AND", "OR", "NAND", "XOR"],
+      "correct": 2,
+      "explanation": "NAND (and NOR) are universal: any Boolean function can be built using only NAND gates."
+    },
+    {
+      "stage": "post",
+      "question": "Using the absorption law, what is A + A·B equal to?",
+      "options": ["A", "B", "A + B", "0"],
+      "correct": 0,
+      "explanation": "Absorption says A + A·B = A; if A is 1 the expression is 1, and if A is 0 the product is 0."
+    },
+    {
+      "stage": "post",
+      "question": "In a half-adder, which gate produces the sum output?",
+      "options": ["AND", "OR", "XOR", "NAND"],
+      "correct": 2,
+      "explanation": "The sum bit of a half-adder is A ⊕ B; the carry bit is A · B."
+    }
+  ]
+}

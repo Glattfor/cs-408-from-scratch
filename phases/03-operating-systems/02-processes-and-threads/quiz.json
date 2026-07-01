@@ -1,0 +1,78 @@
+{
+  "lesson": "02-processes-and-threads",
+  "title": "Processes and Threads",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the main difference between a process and a thread?",
+      "options": [
+        "A process is code on disk; a thread is code in memory.",
+        "A process is the unit of resource ownership; a thread is the unit of CPU scheduling.",
+        "A process cannot contain threads.",
+        "A thread has its own complete address space."
+      ],
+      "correct": 1,
+      "explanation": "A process owns resources such as memory and open files, while a thread is a single flow of execution scheduled by the OS."
+    },
+    {
+      "stage": "check",
+      "question": "Which of the following is stored in a Process Control Block (PCB)?",
+      "options": [
+        "Only the program code",
+        "Process ID, program counter, registers, memory limits, and open files",
+        "The contents of the CPU cache",
+        "User-level thread stacks only"
+      ],
+      "correct": 1,
+      "explanation": "The PCB holds all per-process state the OS needs to save and restore during a context switch, including PID, PC, registers, memory info, and I/O status."
+    },
+    {
+      "stage": "check",
+      "question": "A running process issues an I/O request. What state does it enter?",
+      "options": [
+        "Ready",
+        "Running",
+        "Waiting / Blocked",
+        "Terminated"
+      ],
+      "correct": 2,
+      "explanation": "After requesting I/O, the process cannot continue until the I/O completes, so it moves to the Waiting/Blocked state."
+    },
+    {
+      "stage": "check",
+      "question": "In the many-to-one threading model, what happens when one user thread performs a blocking system call?",
+      "options": [
+        "Only that thread blocks; the others continue.",
+        "The entire process blocks because there is only one kernel thread backing it.",
+        "The kernel creates a new kernel thread automatically.",
+        "The blocking call returns immediately."
+      ],
+      "correct": 1,
+      "explanation": "Many-to-one maps many user threads to a single kernel thread, so the kernel can only schedule the process as a whole and a block stalls every user thread."
+    },
+    {
+      "stage": "post",
+      "question": "Which pair of items is private to a thread rather than shared among all threads in a process?",
+      "options": [
+        "Code section and data section",
+        "Heap and open files",
+        "Program counter and register set",
+        "Global variables and shared libraries"
+      ],
+      "correct": 2,
+      "explanation": "Each thread has its own program counter, registers, and stack; code, data, heap, and open files are shared."
+    },
+    {
+      "stage": "post",
+      "question": "Why is switching between two threads in the same process usually cheaper than switching between two processes?",
+      "options": [
+        "Threads do not need to save any state.",
+        "Thread switches avoid changing the memory-management context and address space.",
+        "Threads never use the kernel.",
+        "Process switches do not require saving registers."
+      ],
+      "correct": 1,
+      "explanation": "Because threads in the same process share an address space, the MMU context usually stays the same, making the switch cheaper than a full process switch."
+    }
+  ]
+}

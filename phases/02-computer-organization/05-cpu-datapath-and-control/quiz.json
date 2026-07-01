@@ -1,0 +1,78 @@
+{
+  "lesson": "cpu-datapath-and-control",
+  "title": "CPU Datapath and Control",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In a single-cycle CPU, how many clock cycles does each instruction take?",
+      "options": [
+        "One",
+        "Two",
+        "A variable number depending on the instruction",
+        "As many as the pipeline depth"
+      ],
+      "correct": 0,
+      "explanation": "By definition, a single-cycle CPU completes every instruction in exactly one clock cycle."
+    },
+    {
+      "stage": "check",
+      "question": "For an R-type instruction such as `add`, which register destination does RegDst select?",
+      "options": [
+        "rt",
+        "rd",
+        "rs",
+        "The program counter"
+      ],
+      "correct": 1,
+      "explanation": "R-type instructions encode the destination register in the rd field, so RegDst is set to 1 to choose rd."
+    },
+    {
+      "stage": "check",
+      "question": "For a `lw` instruction, what is the correct value of MemToReg?",
+      "options": [
+        "0 (ALU result)",
+        "1 (memory data)",
+        "2 (PC + 4)",
+        "x (don't care)"
+      ],
+      "correct": 1,
+      "explanation": "Load writes the value read from data memory into the register file, so MemToReg must select memory data."
+    },
+    {
+      "stage": "check",
+      "question": "For a `beq` instruction, what operation does the ALU perform?",
+      "options": [
+        "add",
+        "sub",
+        "and",
+        "or"
+      ],
+      "correct": 1,
+      "explanation": "The ALU subtracts the two source registers; the zero output is then ANDed with the Branch signal to decide whether to branch."
+    },
+    {
+      "stage": "post",
+      "question": "Which instruction type typically determines the single-cycle clock period?",
+      "options": [
+        "add",
+        "beq",
+        "lw",
+        "j"
+      ],
+      "correct": 2,
+      "explanation": "A load traverses instruction memory, register file, ALU, and data memory, making it the longest path."
+    },
+    {
+      "stage": "post",
+      "question": "In a single-cycle design, why is CPI always 1 even though some instructions are much simpler than others?",
+      "options": [
+        "Because every instruction completes in one clock cycle",
+        "Because the ALU is pipelined",
+        "Because simpler instructions are skipped",
+        "Because the clock frequency adapts per instruction"
+      ],
+      "correct": 0,
+      "explanation": "Single-cycle datapaths use one (long) clock period for all instructions, so cycles per instruction is 1."
+    }
+  ]
+}

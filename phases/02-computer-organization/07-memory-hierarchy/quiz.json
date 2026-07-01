@@ -1,0 +1,48 @@
+{
+  "lesson": "memory-hierarchy",
+  "title": "Memory Hierarchy",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In the memory hierarchy, which level is typically the smallest and fastest?",
+      "options": ["Registers", "L1 cache", "RAM", "Disk"],
+      "correct": 0,
+      "explanation": "Registers sit inside the CPU and are the fastest, smallest, and most expensive storage level."
+    },
+    {
+      "stage": "check",
+      "question": "What kind of locality explains why accessing the same variable inside a loop repeatedly improves cache performance?",
+      "options": ["Spatial locality", "Temporal locality", "Sequential locality", "Parallel locality"],
+      "correct": 1,
+      "explanation": "Temporal locality means recently accessed data is likely to be accessed again soon."
+    },
+    {
+      "stage": "check",
+      "question": "A program walks through an integer array from index 0 to N-1. What locality does this mainly exploit?",
+      "options": ["Temporal locality", "Spatial locality", "Loop locality", "No locality"],
+      "correct": 1,
+      "explanation": "Sequential access to nearby array elements exploits spatial locality."
+    },
+    {
+      "stage": "check",
+      "question": "Given L1 hit rate 0.8 with access time 2 cycles, L2 hit rate 0.9 (conditional) with access time 10 cycles, and RAM access time 100 cycles, what is the AMAT?",
+      "options": ["4 cycles", "6 cycles", "12 cycles", "22 cycles"],
+      "correct": 1,
+      "explanation": "AMAT = T_L1 + (1 - h_1) * (T_L2 + (1 - h_2) * T_RAM) = 2 + 0.2 * (10 + 0.1 * 100) = 2 + 0.2 * 20 = 6 cycles."
+    },
+    {
+      "stage": "post",
+      "question": "Which event is a capacity miss?",
+      "options": ["First access to a cache block", "A miss caused by the working set exceeding the cache size", "A miss caused by two blocks mapping to the same cache set", "A miss caused by a write-back to RAM"],
+      "correct": 1,
+      "explanation": "A capacity miss occurs because the cache is too small to hold the entire working set."
+    },
+    {
+      "stage": "post",
+      "question": "In the recursive AMAT formula, what does the term (1 - h_1) represent?",
+      "options": ["L1 miss rate", "L2 hit rate", "RAM access time", "L1 access time"],
+      "correct": 0,
+      "explanation": "(1 - h_1) is the L1 miss rate, the probability that a request must continue to the next level."
+    }
+  ]
+}

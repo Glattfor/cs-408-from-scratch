@@ -1,0 +1,78 @@
+{
+  "lesson": "memory-management",
+  "title": "Memory Management",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the primary purpose of memory management in an operating system?",
+      "options": [
+        "To execute arithmetic instructions faster",
+        "To allocate, protect, and translate memory for processes",
+        "To compress files on disk",
+        "To schedule CPU-bound tasks"
+      ],
+      "correct": 1,
+      "explanation": "Memory management tracks free RAM, assigns regions to processes, isolates address spaces, and translates logical addresses to physical addresses."
+    },
+    {
+      "stage": "check",
+      "question": "Which type of fragmentation does fixed-size paging primarily cause?",
+      "options": [
+        "External fragmentation",
+        "Internal fragmentation",
+        "Compaction fragmentation",
+        "Segment fragmentation"
+      ],
+      "correct": 1,
+      "explanation": "Paging wastes the unused bytes in the last page of a process; this is internal fragmentation."
+    },
+    {
+      "stage": "check",
+      "question": "A logical address is 32 bits and the page size is 4 KB. How many bits are used for the page offset?",
+      "options": [
+        "8",
+        "12",
+        "16",
+        "20"
+      ],
+      "correct": 1,
+      "explanation": "4 KB = 2^12 bytes, so the lowest 12 bits of the address are the offset; the remaining 20 bits are the page number."
+    },
+    {
+      "stage": "check",
+      "question": "What is the difference between a TLB miss and a page fault?",
+      "options": [
+        "They are the same event",
+        "A TLB miss requires a disk access, while a page fault only reads the page table",
+        "A TLB miss walks the page table in memory; a page fault requires fetching the page from disk",
+        "A page fault always occurs before a TLB lookup"
+      ],
+      "correct": 2,
+      "explanation": "A TLB miss only means the translation is not cached; the page table is still resident. A page fault means the page is not in memory and must be loaded from disk."
+    },
+    {
+      "stage": "post",
+      "question": "In segmentation, a segment has base = 200 and limit = 100. Which logical offset is valid?",
+      "options": [
+        "100",
+        "99",
+        "200",
+        "300"
+      ],
+      "correct": 1,
+      "explanation": "Offsets must satisfy 0 <= offset < limit, so 99 is valid; 100 is out of bounds."
+    },
+    {
+      "stage": "post",
+      "question": "A process requests 30 bytes. Free holes are 25, 40, and 100 bytes. Where does best-fit place it?",
+      "options": [
+        "The 25-byte hole",
+        "The 40-byte hole",
+        "The 100-byte hole",
+        "It cannot be placed"
+      ],
+      "correct": 1,
+      "explanation": "Best-fit chooses the smallest hole that is large enough; the 40-byte hole is the smallest adequate choice."
+    }
+  ]
+}

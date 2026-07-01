@@ -1,0 +1,63 @@
+{
+  "lesson": "combinational-and-sequential-circuits",
+  "title": "Combinational and Sequential Circuits",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the key difference between a combinational circuit and a sequential circuit?",
+      "options": [
+        "A sequential circuit has memory/state; a combinational circuit does not.",
+        "A combinational circuit needs a clock; a sequential circuit does not.",
+        "Sequential circuits can only add numbers.",
+        "Combinational circuits always contain flip-flops."
+      ],
+      "correct": 0,
+      "explanation": "Combinational outputs depend only on current inputs. Sequential outputs depend on inputs and stored state, which is updated on clock edges."
+    },
+    {
+      "stage": "check",
+      "question": "How many full adders are needed to build a 16-bit ripple-carry adder?",
+      "options": ["15", "16", "17", "32"],
+      "correct": 1,
+      "explanation": "One full adder is required for each bit position, so a 16-bit adder needs 16 full adders."
+    },
+    {
+      "stage": "check",
+      "question": "For a 2-to-4 decoder, which output is asserted when the inputs are s1=1 and s0=0?",
+      "options": ["Y0", "Y1", "Y2", "Y3"],
+      "correct": 2,
+      "explanation": "The input bits encode the value 2 (binary 10), so output Y2 is set to 1."
+    },
+    {
+      "stage": "check",
+      "question": "In a positive-edge-triggered D flip-flop, when does the stored output Q take the value of D?",
+      "options": [
+        "On the active clock edge",
+        "As soon as D changes",
+        "When the reset signal is high",
+        "Continuously"
+      ],
+      "correct": 0,
+      "explanation": "A D flip-flop samples D and updates Q only on the clock edge, not whenever D changes."
+    },
+    {
+      "stage": "post",
+      "question": "What is the worst-case gate delay of an n-bit ripple-carry adder?",
+      "options": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+      "correct": 2,
+      "explanation": "The carry may propagate through all n full adders, giving linear worst-case delay."
+    },
+    {
+      "stage": "post",
+      "question": "In a Mealy finite-state machine, the output depends on which of the following?",
+      "options": [
+        "The current state and the current inputs",
+        "The current state only",
+        "The next state only",
+        "The clock frequency only"
+      ],
+      "correct": 0,
+      "explanation": "A Mealy machine produces outputs based on both the present state and the present inputs; a Moore machine uses only the state."
+    }
+  ]
+}

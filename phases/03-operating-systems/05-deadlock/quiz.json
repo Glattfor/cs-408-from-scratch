@@ -1,0 +1,78 @@
+{
+  "lesson": "deadlock",
+  "title": "Deadlock",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which of the following is NOT one of the four necessary conditions for deadlock?",
+      "options": [
+        "Mutual exclusion",
+        "Hold and wait",
+        "Preemption",
+        "Circular wait"
+      ],
+      "correct": 2,
+      "explanation": "The four conditions are mutual exclusion, hold and wait, no preemption, and circular wait. Preemption (forcibly taking resources) actually breaks deadlock."
+    },
+    {
+      "stage": "check",
+      "question": "In a resource-allocation graph with single-instance resources, what does a cycle indicate?",
+      "options": [
+        "A safe state",
+        "A possible deadlock",
+        "A definitely deadlocked system",
+        "A resource leak"
+      ],
+      "correct": 2,
+      "explanation": "For single-instance resources, a cycle in the resource-allocation graph is both necessary and sufficient for deadlock."
+    },
+    {
+      "stage": "check",
+      "question": "The Banker's algorithm is best described as which deadlock-handling strategy?",
+      "options": [
+        "Prevention",
+        "Avoidance",
+        "Detection",
+        "Recovery"
+      ],
+      "correct": 1,
+      "explanation": "Banker's algorithm checks whether granting a request leaves the system in a safe state; it avoids deadlock by refusing unsafe requests."
+    },
+    {
+      "stage": "check",
+      "question": "What must be true for a request to be granted by the Banker's algorithm?",
+      "options": [
+        "Request <= Available and the resulting state is safe",
+        "Request <= Max and the resulting state is safe",
+        "Request <= Need or Request <= Available",
+        "Request <= Allocation"
+      ],
+      "correct": 0,
+      "explanation": "The request must not exceed currently available resources, and the state after tentatively granting it must remain safe."
+    },
+    {
+      "stage": "post",
+      "question": "A system has two resource instances of one type and two processes, each needing up to two instances. Is deadlock possible?",
+      "options": [
+        "No, because the total need is not sufficient",
+        "Yes, if each process holds one instance and waits for another",
+        "Only if a third process is created",
+        "No, because Banker's algorithm prevents it automatically"
+      ],
+      "correct": 1,
+      "explanation": "Each process can hold one of the two instances and wait for the other, creating a circular wait and deadlock."
+    },
+    {
+      "stage": "post",
+      "question": "Which formula correctly defines Need[i][j] in the Banker's algorithm?",
+      "options": [
+        "Need[i][j] = Max[i][j] - Allocation[i][j]",
+        "Need[i][j] = Max[i][j] - Available[j]",
+        "Need[i][j] = Allocation[i][j] - Available[j]",
+        "Need[i][j] = Max[i][j] + Allocation[i][j]"
+      ],
+      "correct": 0,
+      "explanation": "Need is the remaining resource requirement for each process: the difference between its maximum claim and what it already holds."
+    }
+  ]
+}

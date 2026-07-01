@@ -1,0 +1,58 @@
+{
+  "lesson": "routing-algorithms",
+  "title": "Routing Algorithms",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which protocol family does RIP belong to?",
+      "options": ["Link-state", "Distance-vector", "Path-vector", "Circuit-switched"],
+      "correct": 1,
+      "explanation": "RIP is a distance-vector protocol that exchanges hop-count vectors with neighbors."
+    },
+    {
+      "stage": "check",
+      "question": "Which algorithm does OSPF typically use to compute shortest paths?",
+      "options": ["Bellman-Ford", "Floyd-Warshall", "Dijkstra", "A*"],
+      "correct": 2,
+      "explanation": "OSPF is a link-state protocol; each router runs Dijkstra on the flooded topology."
+    },
+    {
+      "stage": "check",
+      "question": "What is a well-known problem of distance-vector routing when a link fails?",
+      "options": ["Count-to-infinity", "LSA flooding storm", "AS-path loops", "Priority inversion"],
+      "correct": 0,
+      "explanation": "Distance-vector protocols can suffer count-to-infinity as nodes slowly increase metrics through each other."
+    },
+    {
+      "stage": "check",
+      "question": "Which routing protocol carries the full AS path to prevent inter-AS loops?",
+      "options": ["RIP", "OSPF", "BGP", "ICMP"],
+      "correct": 2,
+      "explanation": "BGP is a path-vector protocol that advertises AS paths, allowing routers to reject routes containing their own AS."
+    },
+    {
+      "stage": "post",
+      "question": "Why does Dijkstra's algorithm fail on graphs with negative edge weights?",
+      "options": [
+        "It cannot handle directed edges",
+        "The final-distance invariant breaks because a later path through a finalized node may be cheaper",
+        "It requires a complete AS path",
+        "It only works with hop-count metrics"
+      ],
+      "correct": 1,
+      "explanation": "Dijkstra assumes non-negative weights so that once a node is extracted from the priority queue its distance is final."
+    },
+    {
+      "stage": "post",
+      "question": "In Bellman-Ford, how do you detect a negative-weight cycle reachable from the source?",
+      "options": [
+        "Run one extra relaxation pass and see if any distance improves",
+        "Check whether the graph is connected",
+        "Count the number of edges with weight zero",
+        "Compare results from Dijkstra and Bellman-Ford"
+      ],
+      "correct": 0,
+      "explanation": "After |V| - 1 relaxation passes, a successful extra relaxation means a negative cycle is reachable."
+    }
+  ]
+}

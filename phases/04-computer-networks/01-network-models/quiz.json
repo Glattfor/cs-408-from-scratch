@@ -1,0 +1,53 @@
+{
+  "lesson": "network-models",
+  "title": "Network Models",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What PDU name is used at the Transport layer?",
+      "options": ["message", "segment", "packet", "frame"],
+      "correct": 1,
+      "explanation": "The Transport-layer unit is a segment (TCP) or datagram (UDP)."
+    },
+    {
+      "stage": "check",
+      "question": "In the OSI model, which layer sits directly above the Transport layer?",
+      "options": ["Network", "Session", "Presentation", "Application"],
+      "correct": 1,
+      "explanation": "The OSI stack from the top is 7 Application, 6 Presentation, 5 Session, 4 Transport."
+    },
+    {
+      "stage": "check",
+      "question": "The TCP/IP five-layer model maps OSI Presentation and Session to which TCP/IP layer?",
+      "options": ["Transport", "Network", "Application", "Data Link"],
+      "correct": 2,
+      "explanation": "TCP/IP collapses OSI Application, Presentation, and Session into a single Application layer."
+    },
+    {
+      "stage": "check",
+      "question": "Which device primarily operates at the Network layer?",
+      "options": ["Hub", "Switch", "Router", "Repeater"],
+      "correct": 2,
+      "explanation": "Routers examine IP addresses and operate at the Network layer (layer 3)."
+    },
+    {
+      "stage": "post",
+      "question": "During encapsulation, in which direction do headers get added?",
+      "options": ["top-down", "bottom-up", "horizontally", "randomly"],
+      "correct": 0,
+      "explanation": "Headers are added as data travels down from the application layer toward the physical layer."
+    },
+    {
+      "stage": "post",
+      "question": "Which statement about PDUs is true?",
+      "options": [
+        "The Data Link PDU is a packet.",
+        "The Network PDU is a frame.",
+        "The Transport PDU is a segment.",
+        "The Physical PDU is a frame."
+      ],
+      "correct": 2,
+      "explanation": "Transport uses segments/datagrams; Data Link uses frames; Network uses packets; Physical uses bits."
+    }
+  ]
+}

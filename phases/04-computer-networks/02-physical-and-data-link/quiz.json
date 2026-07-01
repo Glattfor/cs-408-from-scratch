@@ -1,0 +1,48 @@
+{
+  "lesson": "physical-and-data-link",
+  "title": "Physical and Data Link Layer",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which theorem gives the theoretical maximum bit rate of a noisy channel?",
+      "options": ["Nyquist theorem", "Shannon theorem", "De Morgan's theorem", "Moore's law"],
+      "correct": 1,
+      "explanation": "Shannon's theorem computes channel capacity from bandwidth and signal-to-noise ratio; Nyquist applies to noiseless channels."
+    },
+    {
+      "stage": "check",
+      "question": "In HDLC bit stuffing, what is inserted after five consecutive 1s in the payload?",
+      "options": ["A flag byte", "A 0 bit", "A 1 bit", "A parity bit"],
+      "correct": 1,
+      "explanation": "A 0 bit is stuffed after five consecutive 1s to prevent the flag pattern 01111110 from appearing inside the frame."
+    },
+    {
+      "stage": "check",
+      "question": "A CRC generator polynomial of degree 5 produces a remainder of how many bits?",
+      "options": ["4 bits", "5 bits", "6 bits", "It depends on the data length"],
+      "correct": 1,
+      "explanation": "The remainder has the same length as the degree of the generator polynomial."
+    },
+    {
+      "stage": "check",
+      "question": "In a Hamming code, what does a non-zero syndrome indicate?",
+      "options": ["The frame is uncorrupted", "The number of errors is even", "The 1-based position of the corrupted bit", "The parity bit that failed"],
+      "correct": 2,
+      "explanation": "The syndrome equals the 1-based index of the bit that should be flipped to correct a single error."
+    },
+    {
+      "stage": "post",
+      "question": "A sender using Go-Back-N with window size 4 has sent frames 0, 1, 2, 3. It receives ACK 2 and then a timeout occurs. Which frames are retransmitted?",
+      "options": ["Only frame 2", "Frames 2, 3, 4, 5", "Frames 0 and 1", "Frames 2 and 3"],
+      "correct": 1,
+      "explanation": "ACK 2 slides the window base to 2, freeing slots for frames 4 and 5. A GBN timeout retransmits the entire current window."
+    },
+    {
+      "stage": "post",
+      "question": "For a 3 kHz channel with 30 dB SNR, which value is closest to the Shannon capacity?",
+      "options": ["30 kbps", "60 kbps", "3 kbps", "300 kbps"],
+      "correct": 0,
+      "explanation": "30 dB gives S/N = 1000, so C = 3000 * log2(1001) ≈ 3000 * 9.97 ≈ 29.9 kbps."
+    }
+  ]
+}

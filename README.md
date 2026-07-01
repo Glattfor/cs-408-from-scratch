@@ -24,7 +24,7 @@
 |-------|-------|--------|
 | 00 | Setup & 408 Overview | ✅ complete |
 | 01 | Data Structures | ✅ complete (12 lessons) |
-| 02 | Computer Organization | 📋 planned |
+| 02 | Computer Organization | ✅ complete (9 lessons) |
 | 03 | Operating Systems | 📋 planned |
 | 04 | Computer Networks | 📋 planned |
 | 05 | From-Scratch Labs | 📋 planned |

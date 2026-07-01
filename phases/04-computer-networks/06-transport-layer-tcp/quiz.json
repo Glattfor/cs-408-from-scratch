@@ -1,0 +1,48 @@
+{
+  "lesson": "transport-layer-tcp",
+  "title": "Transport Layer: TCP",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which field in a TCP header tells the sender how many more bytes the receiver is willing to accept?",
+      "options": ["Sequence number", "Acknowledgement number", "Window size", "Checksum"],
+      "correct": 2,
+      "explanation": "The window-size field implements flow control by advertising the remaining receiver buffer space."
+    },
+    {
+      "stage": "check",
+      "question": "In a three-way handshake, the server replies to the client's SYN with a segment that contains which flags?",
+      "options": ["SYN only", "ACK only", "SYN and ACK", "FIN and ACK"],
+      "correct": 2,
+      "explanation": "The second packet is SYN-ACK: it acknowledges the client's SYN and carries the server's own SYN."
+    },
+    {
+      "stage": "check",
+      "question": "During slow start, how does the congestion window change for each ACK received?",
+      "options": ["It stays constant", "It increases by 1 MSS", "It doubles", "It is halved"],
+      "correct": 2,
+      "explanation": "In slow start, each ACK effectively adds one MSS to cwnd, so cwnd doubles every RTT."
+    },
+    {
+      "stage": "check",
+      "question": "A sender with cwnd = 8 MSS experiences a timeout. What are the typical new values of ssthresh and cwnd?",
+      "options": ["ssthresh = 8 MSS, cwnd = 8 MSS", "ssthresh = 4 MSS, cwnd = 1 MSS", "ssthresh = 1 MSS, cwnd = 4 MSS", "ssthresh = 2 MSS, cwnd = 8 MSS"],
+      "correct": 1,
+      "explanation": "A timeout cuts ssthresh in half and resets cwnd to 1 MSS, restarting slow start."
+    },
+    {
+      "stage": "post",
+      "question": "Why does TCP use a four-way close instead of a three-way close?",
+      "options": ["To authenticate both hosts", "Because each direction of the byte stream closes independently", "To encrypt the final segment", "To avoid the three-way handshake"],
+      "correct": 1,
+      "explanation": "A FIN only closes one direction; the other peer may still have data to send, so each direction needs its own FIN and ACK."
+    },
+    {
+      "stage": "post",
+      "question": "If a receiver has correctly received bytes 0–999 and then receives a segment with seq = 1200, what ACK does it send?",
+      "options": ["ACK = 999", "ACK = 1000", "ACK = 1200", "ACK = 1300"],
+      "correct": 1,
+      "explanation": "The ACK number is the next expected byte. Until the gap at 1000 is filled, the receiver repeats ACK = 1000."
+    }
+  ]
+}

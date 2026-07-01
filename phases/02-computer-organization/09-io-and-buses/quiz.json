@@ -1,0 +1,78 @@
+{
+  "lesson": "io-and-buses",
+  "title": "I/O and Buses",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In programmed I/O, how does the CPU know when a device is ready to transfer data?",
+      "options": [
+        "The device sends an interrupt request.",
+        "The CPU repeatedly reads the device's status register.",
+        "A DMA controller notifies the CPU.",
+        "The bus arbiter broadcasts a ready signal."
+      ],
+      "correct": 1,
+      "explanation": "Polling requires the CPU to busy-wait by reading the status register until it indicates READY."
+    },
+    {
+      "stage": "check",
+      "question": "Compared with polling, what is the main advantage of interrupt-driven I/O?",
+      "options": [
+        "It transfers data without using the system bus.",
+        "It eliminates the need for device status registers.",
+        "It frees the CPU to do useful work while waiting for the device.",
+        "It never requires the CPU to read data from the device."
+      ],
+      "correct": 2,
+      "explanation": "Interrupts let the CPU run foreground code until the device raises an IRQ, avoiding busy-waiting."
+    },
+    {
+      "stage": "check",
+      "question": "During a DMA transfer, which component typically acts as the bus master while moving data?",
+      "options": [
+        "The CPU",
+        "The I/O device",
+        "The DMA controller",
+        "The memory module"
+      ],
+      "correct": 2,
+      "explanation": "The DMA controller takes over the bus to move data directly between device and memory without CPU intervention."
+    },
+    {
+      "stage": "check",
+      "question": "A disk must transfer a 4 KiB block into memory. Which mechanism usually imposes the least CPU overhead?",
+      "options": [
+        "Programmed I/O polling",
+        "Interrupt-driven I/O with one interrupt per byte",
+        "DMA with one interrupt at completion",
+        "All three impose the same CPU overhead"
+      ],
+      "correct": 2,
+      "explanation": "DMA handles the entire block and interrupts the CPU only once when finished, minimizing CPU involvement."
+    },
+    {
+      "stage": "post",
+      "question": "Why might interrupt-driven I/O still waste CPU time for a very high-speed device?",
+      "options": [
+        "The device cannot raise interrupts quickly enough.",
+        "The CPU must save and restore context for every interrupt.",
+        "Interrupts require polling the status register first.",
+        "High-speed devices cannot use the system bus."
+      ],
+      "correct": 1,
+      "explanation": "Frequent interrupts cause many context switches, each consuming CPU cycles for save/restore and ISR execution."
+    },
+    {
+      "stage": "post",
+      "question": "In memory-mapped I/O, how does the CPU communicate with a device?",
+      "options": [
+        "Using special IN/OUT instructions",
+        "By reading from and writing to device register addresses in the memory address space",
+        "By sending messages through the DMA controller",
+        "By asserting a dedicated device-select control line only"
+      ],
+      "correct": 1,
+      "explanation": "Memory-mapped I/O places device registers at normal memory addresses, so ordinary loads and stores access them."
+    }
+  ]
+}

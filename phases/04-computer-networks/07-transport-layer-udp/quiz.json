@@ -1,0 +1,48 @@
+{
+  "lesson": "transport-layer-udp",
+  "title": "Transport Layer: UDP",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How many bytes long is the UDP header?",
+      "options": ["8", "20", "32", "Variable"],
+      "correct": 0,
+      "explanation": "The UDP header contains four 16-bit fields: source port, destination port, length, and checksum, totaling 8 bytes."
+    },
+    {
+      "stage": "check",
+      "question": "Which field does UDP use to decide which local process receives a payload?",
+      "options": ["Source port", "Destination port", "Checksum", "Length"],
+      "correct": 1,
+      "explanation": "The destination port identifies the receiving socket on the destination host; IP only gets the packet to the host."
+    },
+    {
+      "stage": "check",
+      "question": "What does a UDP checksum value of 0x0000 mean in IPv4?",
+      "options": ["The checksum failed", "The sender did not compute a checksum", "The datagram is corrupted", "The payload is empty"],
+      "correct": 1,
+      "explanation": "In IPv4, a UDP checksum of zero disables the checksum; IPv6 requires the checksum and uses 0xFFFF semantics instead."
+    },
+    {
+      "stage": "check",
+      "question": "Which information is included in the UDP pseudo-header?",
+      "options": ["TCP sequence numbers", "Source/destination IP addresses and protocol", "Ethernet MAC addresses", "Application-layer headers"],
+      "correct": 1,
+      "explanation": "The pseudo-header contains the IP source and destination addresses, a zero byte, the IP protocol field (17 for UDP), and the UDP length."
+    },
+    {
+      "stage": "post",
+      "question": "A real-time voice application tolerates occasional packet loss but needs low latency. Which transport should it prefer?",
+      "options": ["UDP", "TCP", "HTTP", "IP directly"],
+      "correct": 0,
+      "explanation": "UDP has no handshake, no retransmission, and no congestion-control delays, making it suitable for latency-sensitive streaming."
+    },
+    {
+      "stage": "post",
+      "question": "Given a UDP length field of 28, what is the payload length in bytes?",
+      "options": ["8", "20", "28", "36"],
+      "correct": 1,
+      "explanation": "UDP length includes the 8-byte header, so payload length = 28 − 8 = 20 bytes."
+    }
+  ]
+}

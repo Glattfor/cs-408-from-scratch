@@ -1,0 +1,78 @@
+{
+  "lesson": "instruction-set-architecture",
+  "title": "Instruction Set Architecture",
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In a typical MIPS-like 32-bit ISA, what does the 6-bit opcode field determine?",
+      "options": [
+        "The destination register only",
+        "The instruction format and operation class",
+        "Whether the ALU overflows",
+        "The size of the immediate field"
+      ],
+      "correct": 1,
+      "explanation": "The opcode tells the control unit which instruction format to use and which operation to perform."
+    },
+    {
+      "stage": "check",
+      "question": "Which addressing mode computes the operand address as base_register + sign_extended(offset)?",
+      "options": [
+        "PC-relative",
+        "Register addressing",
+        "Base + offset",
+        "Pseudo-direct"
+      ],
+      "correct": 2,
+      "explanation": "Load and store instructions use base + offset addressing: MEM[base + offset]."
+    },
+    {
+      "stage": "check",
+      "question": "A branch instruction is at PC = 0x1008 and the target is at 0x1010. What is the 16-bit signed offset field in words?",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "correct": 1,
+      "explanation": "Offset = (target - (PC + 4)) / 4 = (0x1010 - 0x100C) / 4 = 4 / 4 = 1."
+    },
+    {
+      "stage": "check",
+      "question": "Which statement best distinguishes CISC from RISC?",
+      "options": [
+        "CISC uses fixed-length instructions; RISC uses variable-length instructions",
+        "CISC allows memory operands in arithmetic instructions; RISC typically uses explicit load/store",
+        "CISC has more registers than RISC",
+        "CISC is always pipelined; RISC is never pipelined"
+      ],
+      "correct": 1,
+      "explanation": "CISC favors rich, variable-length instructions that may access memory directly; RISC is load-store with fixed-length instructions."
+    },
+    {
+      "stage": "post",
+      "question": "For a 16-bit signed immediate, what is the representable range?",
+      "options": [
+        "0 to 65535",
+        "-32768 to 32767",
+        "-32767 to 32767",
+        "-65536 to 65535"
+      ],
+      "correct": 1,
+      "explanation": "A 16-bit two's-complement integer ranges from -2^15 to 2^15 - 1."
+    },
+    {
+      "stage": "post",
+      "question": "A J-type instruction stores a 26-bit address. How large is the reachable region without changing the high bits of PC + 4?",
+      "options": [
+        "4 bytes",
+        "16 MB",
+        "256 MB",
+        "4 GB"
+      ],
+      "correct": 2,
+      "explanation": "The 26-bit word address plus two zero bits gives a 28-bit byte offset, which spans 2^28 = 256 MB."
+    }
+  ]
+}
