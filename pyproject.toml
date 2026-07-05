@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cs408-notebooks"
+version = "0.1.0"
+description = "408 数据结构讲义配套：Jupyter 中运行 C 代码的 ds408 扩展"
+requires-python = ">=3.10"
+dependencies = [
+    "jupyterlab>=4.0",
+    "notebook>=7.0",
+    "ipykernel>=6.0",
+]
+
+[tool.setuptools]
+package-dir = {"" = "notebooks"}
+py-modules = ["ds408"]

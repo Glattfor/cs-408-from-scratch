@@ -1,0 +1,8 @@
+jupyterlab>=4.0
+notebook>=7.0
+ipykernel>=6.0
+
+# 安装方式（在项目根目录）:
+#   python3 -m venv .venv
+#   .venv/bin/pip install -e .
+# 这样 ds408 扩展会被注册，笔记本里 %load_ext ds408 才能用。
